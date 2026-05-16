@@ -77,6 +77,7 @@ header {
     justify-content: center;
     gap: 1.5rem;
     margin-bottom: 1.5rem;
+    padding: 0 1rem;
 }
 
 .logo {
@@ -84,6 +85,7 @@ header {
     height: 80px;
     filter: drop-shadow(0 0 15px rgba(0, 217, 255, 0.5));
     animation: rotateLogo 20s linear infinite;
+    flex-shrink: 0;
 }
 
 @keyframes rotateLogo {
@@ -132,6 +134,7 @@ header nav ul {
     justify-content: center;
     gap: 2rem;
     flex-wrap: wrap;
+    padding: 0 1rem;
 }
 
 header nav ul li a {
@@ -143,6 +146,7 @@ header nav ul li a {
     border: 1px solid transparent;
     border-radius: 4px;
     position: relative;
+    display: inline-block;
 }
 
 header nav ul li a::before {
@@ -488,6 +492,7 @@ section a:hover::after {
     letter-spacing: 1px;
     border: 1px solid;
     transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 .confidence-score.high {
@@ -643,11 +648,163 @@ footer p {
     box-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablets e Telas Médias (768px e abaixo) */
 @media (max-width: 768px) {
+    /* Header */
+    header {
+        padding: 1.5rem 0;
+    }
+
     .header-content {
         flex-direction: column;
         gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .header-text {
+        text-align: center;
+    }
+
+    .logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+        margin-bottom: 0.3rem;
+    }
+
+    header .tagline {
+        font-size: 0.95rem;
+    }
+
+    header nav ul {
+        gap: 1rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 1rem;
+    }
+
+    header nav ul li {
+        margin: 0;
+    }
+
+    header nav ul li a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    /* Main */
+    main {
+        padding: 1.5rem;
+        max-width: 100%;
+    }
+
+    /* Sections */
+    section {
+        margin-bottom: 1.5rem;
+        padding: 1.5rem;
+        border-radius: 8px;
+    }
+
+    section h2 {
+        font-size: 1.5rem;
+    }
+
+    section h3 {
+        font-size: 1.2rem;
+    }
+
+    section p {
+        font-size: 0.95rem;
+    }
+
+    /* Upload Area */
+    .upload-container {
+        margin: 1.5rem 0;
+    }
+
+    .upload-area {
+        padding: 2rem 1.5rem;
+        border-radius: 8px;
+    }
+
+    .upload-area p {
+        font-size: 1rem;
+    }
+
+    .upload-area small {
+        font-size: 0.8rem;
+    }
+
+    .upload-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    /* Results */
+    .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .result-header h4 {
+        font-size: 1rem;
+    }
+
+    .confidence-score {
+        align-self: flex-start;
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .extracted-text {
+        max-height: 250px;
+        font-size: 0.9rem;
+    }
+
+    .analysis-results li, .recommendations li {
+        font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .btn-reset {
+        width: 100%;
+        padding: 0.7rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 1.5rem;
+    }
+
+    footer p {
+        font-size: 0.85rem;
+    }
+}
+
+/* Celulares Pequenos (480px e abaixo) */
+@media (max-width: 480px) {
+    /* Body */
+    body {
+        font-size: 14px;
+    }
+
+    /* Header */
+    header {
+        padding: 1rem 0;
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 0 0.5rem;
     }
 
     .header-text {
@@ -660,68 +817,262 @@ footer p {
     }
 
     header h1 {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
+        margin-bottom: 0.2rem;
+        letter-spacing: 0.5px;
+    }
+
+    header .tagline {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
     }
 
     header nav ul {
-        gap: 1rem;
-        flex-direction: column;
+        gap: 0.5rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 0.5rem;
     }
 
+    header nav ul li a {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+        border-radius: 3px;
+    }
+
+    /* Main */
     main {
         padding: 1rem;
+        max-width: 100%;
     }
 
+    /* Sections */
     section {
-        padding: 1.5rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border-radius: 6px;
+    }
+
+    section h2 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    section h2::before {
+        margin-right: 0.3rem;
+    }
+
+    section h3 {
+        font-size: 1rem;
+    }
+
+    section h4 {
+        font-size: 0.95rem;
+    }
+
+    section h5 {
+        font-size: 0.9rem;
+        margin-top: 0.8rem;
+    }
+
+    section p {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+        line-height: 1.5;
+    }
+
+    section ul {
+        margin-left: 1rem;
+    }
+
+    section ul li {
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    section a {
+        font-size: 0.9rem;
+    }
+
+    /* Upload Container */
+    .upload-container {
+        margin: 1rem 0;
     }
 
     .upload-area {
-        padding: 2rem;
+        padding: 1.5rem 1rem;
+        border-radius: 6px;
+        border-width: 2px;
+    }
+
+    .upload-area p {
+        font-size: 0.95rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .upload-area small {
+        font-size: 0.75rem;
+    }
+
+    .upload-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 0.8rem;
+    }
+
+    /* Loading */
+    .loading {
+        padding: 1.5rem;
+        margin: 1rem 0.5rem;
+    }
+
+    .spinner {
+        width: 35px;
+        height: 35px;
+        margin-bottom: 0.8rem;
+    }
+
+    .loading p {
+        font-size: 0.9rem;
+    }
+
+    /* Results */
+    .results-container {
+        margin-top: 1rem;
+    }
+
+    .result-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-left-width: 3px;
     }
 
     .result-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.8rem;
+    }
+
+    .result-header h4 {
+        font-size: 0.95rem;
+        margin: 0;
     }
 
     .confidence-score {
         align-self: flex-start;
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
+        border-radius: 3px;
     }
 
-    .upload-icon {
-        width: 40px;
-        height: 40px;
+    .result-content {
+        margin-bottom: 1rem;
     }
 
-    header h1 {
-        letter-spacing: 1px;
+    .extracted-text {
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+        max-height: 200px;
+        border-radius: 4px;
+    }
+
+    .extracted-text h5 {
+        font-size: 0.85rem;
+        margin-top: 0;
+    }
+
+    .extracted-text p {
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    .analysis-results, .recommendations {
+        padding: 0.8rem;
+        margin-bottom: 0.8rem;
+        border-radius: 4px;
+    }
+
+    .analysis-results h5, .recommendations h5 {
+        font-size: 0.85rem;
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .analysis-results ul, .recommendations ul {
+        margin: 0;
+        padding-left: 1rem;
+    }
+
+    .analysis-results li, .recommendations li {
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+        padding-left: 0.8rem;
+    }
+
+    /* Buttons */
+    .btn-reset {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+        border-radius: 4px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+
+    footer p {
+        font-size: 0.8rem;
+        letter-spacing: 0;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
     }
 }
 
-@media (max-width: 480px) {
+/* Ultra Pequenos (320px e abaixo) */
+@media (max-width: 320px) {
     header h1 {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
     }
 
     header .tagline {
-        font-size: 0.9rem;
+        font-size: 0.75rem;
+    }
+
+    .logo {
+        width: 50px;
+        height: 50px;
     }
 
     section {
-        padding: 1rem;
+        margin-bottom: 0.8rem;
+        padding: 0.8rem;
     }
 
     section h2 {
-        font-size: 1.3rem;
+        font-size: 1rem;
     }
 
     .upload-area {
-        padding: 1.5rem;
+        padding: 1rem;
+    }
+
+    .upload-icon {
+        width: 35px;
+        height: 35px;
     }
 
     .btn-reset {
-        width: 100%;
+        padding: 0.5rem 0.8rem;
+        font-size: 0.85rem;
     }
 }
