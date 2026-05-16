@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bússola da Informação - Verificador de Confiabilidade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="logo.png" alt="Bússola da Informação Logo" class="logo">
+            <div class="header-text">
+                <h1>Bússola da Informação</h1>
+                <p class="tagline">Verifique a veracidade de informações em PDFs e Imagens</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#verificador">Verificador</a></li>
+                <li><a href="#criterios">Critérios</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="introducao">
+            <h2>Bem-vindo à Bússola da Informação</h2>
+            <p>Na era digital, a quantidade de informações disponíveis é vasta e crescente. No entanto, nem toda informação é precisa, imparcial ou confiável. A capacidade de discernir fontes fidedignas tornou-se uma habilidade essencial para cidadãos, estudantes e profissionais. Este site oferece ferramentas para ajudar você a verificar a confiabilidade de informações em documentos PDF e imagens.</p>
+        </section>
+
+        <section id="verificador">
+            <h2>Verificador de Confiabilidade</h2>
+            <p>Faça upload de um arquivo PDF ou imagem para analisar a confiabilidade das informações nele contidas.</p>
+            
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Arraste arquivos aqui ou clique para selecionar</p>
+                    <small>Formatos aceitos: PDF, PNG, JPG, JPEG</small>
+                    <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analisando arquivo...</p>
+            </div>
+
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <h3>Resultado da Análise</h3>
+                <div class="result-card">
+                    <div class="result-header">
+                        <h4 id="fileName"></h4>
+                        <span id="confidenceScore" class="confidence-score"></span>
+                    </div>
+                    <div class="result-content">
+                        <div class="extracted-text">
+                            <h5>Texto Extraído:</h5>
+                            <p id="extractedText"></p>
+                        </div>
+                        <div class="analysis-results">
+                            <h5>Análise de Confiabilidade:</h5>
+                            <ul id="analysisList"></ul>
+                        </div>
+                        <div class="recommendations">
+                            <h5>Recomendações:</h5>
+                            <ul id="recommendationsList"></ul>
+                        </div>
+                    </div>
+                </div>
+                <button id="resetBtn" class="btn-reset">Analisar Outro Arquivo</button>
+            </div>
+        </section>
+
+        <section id="criterios">
+            <h2>Critérios de Avaliação da Confiabilidade</h2>
+            <p>Avaliar a confiabilidade de uma informação requer a aplicação de critérios específicos:</p>
+            <ul>
+                <li><strong>Autoria:</strong> Quem é o autor? Qual a sua credibilidade e qualificações no assunto?</li>
+                <li><strong>Atualidade:</strong> Quando a informação foi publicada ou atualizada? É relevante para o contexto atual?</li>
+                <li><strong>Objetividade:</strong> A informação é apresentada de forma imparcial ou há um viés claro?</li>
+                <li><strong>Precisão:</strong> Os fatos apresentados são verificáveis? Há evidências que os suportem?</li>
+                <li><strong>Propósito:</strong> Qual o objetivo da informação? Informar, persuadir, entreter?</li>
+                <li><strong>Fontes:</strong> A informação cita outras fontes? Elas são confiáveis?</li>
+            </ul>
+        </section>
+
+        <section id="recursos">
+            <h2>Recursos Úteis</h2>
+            <p>Aqui estão alguns recursos que podem ajudar na avaliação da confiabilidade da informação:</p>
+            <ul>
+                <li><a href="https://www.google.com/intl/pt-BR/factcheck/" target="_blank">Google Fact Check Explorer</a></li>
+                <li><a href="https://www.aosfatos.org/" target="_blank">Aos Fatos</a></li>
+                <li><a href="https://lupa.uol.com.br/" target="_blank">Agência Lupa</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bússola da Informação. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="JS/script.js"></script>
+</body>
+</html>
